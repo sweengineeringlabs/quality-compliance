@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Dimension","OutputFormat","Policy","QcError","Severity"],"struct":["AnalysisResult","ComplianceReport","Finding","Location","ReportSummary","SeverityCounts"],"type":["QcResult"]};

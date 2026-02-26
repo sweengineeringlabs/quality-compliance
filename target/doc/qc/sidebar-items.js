@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Commands"],"fn":["cmd_analyzers","cmd_check","cmd_init","cmd_report","main","run"],"struct":["Cli"]};

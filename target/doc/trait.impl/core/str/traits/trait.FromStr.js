@@ -1,9 +1,0 @@
-(function() {
-    var implementors = Object.fromEntries([["qc_lib",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.93.0/core/str/traits/trait.FromStr.html\" title=\"trait core::str::traits::FromStr\">FromStr</a> for <a class=\"enum\" href=\"qc_lib/spi/enum.OutputFormat.html\" title=\"enum qc_lib::spi::OutputFormat\">OutputFormat</a>"]]]]);
-    if (window.register_implementors) {
-        window.register_implementors(implementors);
-    } else {
-        window.pending_implementors = implementors;
-    }
-})()
-//{"start":57,"fragment_lengths":[295]}

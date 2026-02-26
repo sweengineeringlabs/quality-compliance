@@ -1,1 +1,0 @@
-rd_("bqcfqc_lib")

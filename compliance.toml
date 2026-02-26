@@ -1,0 +1,35 @@
+# Quality Compliance Configuration
+
+[compliance]
+version = "1"
+
+[compliance.dimensions]
+style = { enabled = true, policy = "warning" }
+security = { enabled = true, policy = "error" }
+architecture = { enabled = true, policy = "warning" }
+documentation = { enabled = true, policy = "advisory" }
+testing = { enabled = false, policy = "warning" }
+complexity = { enabled = true, policy = "advisory" }
+dependencies = { enabled = true, policy = "warning" }
+
+[compliance.thresholds]
+min_score = 70
+max_errors = 0
+max_warnings = 50
+
+[style]
+rustfmt = { enabled = true, edition = "2021" }
+
+[security]
+cargo_audit = { enabled = true }
+
+[architecture]
+layers = ["spi", "api", "core", "analyzers"]
+allowed_dependencies = [
+    { from = "api", to = ["spi", "core"] },
+    { from = "core", to = ["spi", "api"] },
+    { from = "analyzers", to = ["spi", "api", "core"] },
+]
+
+[testing]
+coverage = { min = 50 }

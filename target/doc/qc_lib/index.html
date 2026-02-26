@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Quality Compliance Library"><title>qc_lib - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-ca0dd0c4.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="qc_lib" data-themes="" data-resource-suffix="" data-rustdoc-version="1.93.0 (254b59607 2026-01-19)" data-channel="1.93.0" data-search-js="search-9e2438ea.js" data-stringdex-js="stringdex-a3946164.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-a410ff4d.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-263c88ec.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc mod crate"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Crate qc_lib</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../qc_lib/index.html">qc_lib</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#architecture" title="Architecture">Architecture</a></li><li><a href="#analyzer-categories" title="Analyzer Categories">Analyzer Categories</a><ul><li><a href="#enforcement-analyzers" title="Enforcement Analyzers">Enforcement Analyzers</a></li><li><a href="#convention-analyzers" title="Convention Analyzers">Convention Analyzers</a></li></ul></li><li><a href="#policy-levels" title="Policy Levels">Policy Levels</a></li><li><a href="#example" title="Example">Example</a></li></ul><h3><a href="#reexports">Crate Items</a></h3><ul class="block"><li><a href="#reexports" title="Re-exports">Re-exports</a></li><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><h1>Crate <span>qc_lib</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/qc_lib/lib.rs.html#1-94">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Quality Compliance Library</p>
+<p>A unified, polyglot code quality enforcement tool that checks code
+against multiple quality dimensions: style, security, architecture,
+documentation, testing, complexity, and dependencies.</p>
+<h2 id="architecture"><a class="doc-anchor" href="#architecture">§</a>Architecture</h2>
+<p>The library follows the SEA (SPI-Extension-API) pattern:</p>
+<ul>
+<li><strong>SPI</strong>: Internal service provider interface with core types and errors</li>
+<li><strong>Core</strong>: Implementation layer with engine, config, and reporters</li>
+<li><strong>API</strong>: Public traits for extensibility (Analyzer, Reporter, ConfigProvider)</li>
+<li><strong>Analyzers</strong>: Built-in analyzers for various quality dimensions</li>
+</ul>
+<h2 id="analyzer-categories"><a class="doc-anchor" href="#analyzer-categories">§</a>Analyzer Categories</h2>
+<p>Analyzers fall into two categories based on their nature:</p>
+<h3 id="enforcement-analyzers"><a class="doc-anchor" href="#enforcement-analyzers">§</a>Enforcement Analyzers</h3>
+<p>These check for objective violations with clear right/wrong answers:</p>
+<div><table><thead><tr><th>Analyzer</th><th>Dimension</th><th>What it enforces</th></tr></thead><tbody>
+<tr><td><code>rustfmt</code></td><td>Style</td><td>Code formatting standards</td></tr>
+<tr><td><code>cargo-audit</code></td><td>Security</td><td>No known vulnerabilities in dependencies</td></tr>
+<tr><td><code>layer-deps</code></td><td>Architecture</td><td>Module dependency rules</td></tr>
+<tr><td><code>test-coverage</code></td><td>Testing</td><td>Minimum coverage thresholds</td></tr>
+</tbody></table>
+</div>
+<p>Findings are typically <strong>Warning</strong> or <strong>Error</strong> severity.</p>
+<h3 id="convention-analyzers"><a class="doc-anchor" href="#convention-analyzers">§</a>Convention Analyzers</h3>
+<p>These check for idiomatic patterns and best practices - guidance rather than rules:</p>
+<div><table><thead><tr><th>Analyzer</th><th>Dimension</th><th>What it suggests</th></tr></thead><tbody>
+<tr><td><code>idioms</code></td><td>Style</td><td>Builder pattern, specific over generic, parameter grouping</td></tr>
+<tr><td><code>complexity</code></td><td>Complexity</td><td>Function length, nesting depth</td></tr>
+<tr><td><code>doc-coverage</code></td><td>Documentation</td><td>Missing documentation</td></tr>
+</tbody></table>
+</div>
+<p>Findings are typically <strong>Advisory</strong> severity - recommendations that teams
+can adopt based on their preferences.</p>
+<h2 id="policy-levels"><a class="doc-anchor" href="#policy-levels">§</a>Policy Levels</h2>
+<p>Each dimension can be configured with a policy:</p>
+<ul>
+<li><strong>Advisory</strong>: Report findings but don’t affect exit code</li>
+<li><strong>Warning</strong>: Report as warnings, may affect score</li>
+<li><strong>Error</strong>: Fail the compliance check</li>
+</ul>
+<h2 id="example"><a class="doc-anchor" href="#example">§</a>Example</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::path::Path;
+<span class="kw">use </span>std::sync::Arc;
+<span class="kw">use </span>qc_lib::{Engine, Config, analyzers};
+
+<span class="attr">#[tokio::main]
+</span><span class="kw">async fn </span>main() {
+    <span class="comment">// Load configuration
+    </span><span class="kw">let </span>config = Config::find_and_load(Path::new(<span class="string">"."</span>)).unwrap();
+
+    <span class="comment">// Create engine and register analyzers
+    </span><span class="kw">let </span><span class="kw-2">mut </span>engine = Engine::new();
+    engine.register_all(analyzers::builtin_analyzers());
+
+    <span class="comment">// Run analysis
+    </span><span class="kw">let </span>report = engine.analyze(Path::new(<span class="string">"."</span>), <span class="kw-2">&amp;</span>config).<span class="kw">await</span>.unwrap();
+    <span class="macro">println!</span>(<span class="string">"Score: {}/100"</span>, report.score);
+}</code></pre></div></div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt id="reexport.Analyzer"><code>pub use api::<a class="trait" href="api/trait.Analyzer.html" title="trait qc_lib::api::Analyzer">Analyzer</a>;</code></dt><dt id="reexport.ConfigProvider"><code>pub use api::<a class="trait" href="api/trait.ConfigProvider.html" title="trait qc_lib::api::ConfigProvider">ConfigProvider</a>;</code></dt><dt id="reexport.Reporter"><code>pub use api::<a class="trait" href="api/trait.Reporter.html" title="trait qc_lib::api::Reporter">Reporter</a>;</code></dt><dt id="reexport.Config"><code>pub use core::<a class="struct" href="core/config/struct.Config.html" title="struct qc_lib::core::config::Config">Config</a>;</code></dt><dt id="reexport.Engine"><code>pub use core::<a class="struct" href="core/engine/struct.Engine.html" title="struct qc_lib::core::engine::Engine">Engine</a>;</code></dt><dt id="reexport.ComplianceStatus"><code>pub use core::<a class="enum" href="core/engine/enum.ComplianceStatus.html" title="enum qc_lib::core::engine::ComplianceStatus">ComplianceStatus</a>;</code></dt><dt id="reexport.JsonReporter"><code>pub use core::<a class="struct" href="core/reporters/struct.JsonReporter.html" title="struct qc_lib::core::reporters::JsonReporter">JsonReporter</a>;</code></dt><dt id="reexport.TextReporter"><code>pub use core::<a class="struct" href="core/reporters/struct.TextReporter.html" title="struct qc_lib::core::reporters::TextReporter">TextReporter</a>;</code></dt><dt id="reexport.AnalysisResult"><code>pub use spi::<a class="struct" href="spi/struct.AnalysisResult.html" title="struct qc_lib::spi::AnalysisResult">AnalysisResult</a>;</code></dt><dt id="reexport.ComplianceReport"><code>pub use spi::<a class="struct" href="spi/struct.ComplianceReport.html" title="struct qc_lib::spi::ComplianceReport">ComplianceReport</a>;</code></dt><dt id="reexport.Dimension"><code>pub use spi::<a class="enum" href="spi/enum.Dimension.html" title="enum qc_lib::spi::Dimension">Dimension</a>;</code></dt><dt id="reexport.Finding"><code>pub use spi::<a class="struct" href="spi/struct.Finding.html" title="struct qc_lib::spi::Finding">Finding</a>;</code></dt><dt id="reexport.Location"><code>pub use spi::<a class="struct" href="spi/struct.Location.html" title="struct qc_lib::spi::Location">Location</a>;</code></dt><dt id="reexport.OutputFormat"><code>pub use spi::<a class="enum" href="spi/enum.OutputFormat.html" title="enum qc_lib::spi::OutputFormat">OutputFormat</a>;</code></dt><dt id="reexport.Policy"><code>pub use spi::<a class="enum" href="spi/enum.Policy.html" title="enum qc_lib::spi::Policy">Policy</a>;</code></dt><dt id="reexport.QcError"><code>pub use spi::<a class="enum" href="spi/enum.QcError.html" title="enum qc_lib::spi::QcError">QcError</a>;</code></dt><dt id="reexport.QcResult"><code>pub use spi::<a class="type" href="spi/type.QcResult.html" title="type qc_lib::spi::QcResult">QcResult</a>;</code></dt><dt id="reexport.ReportSummary"><code>pub use spi::<a class="struct" href="spi/struct.ReportSummary.html" title="struct qc_lib::spi::ReportSummary">ReportSummary</a>;</code></dt><dt id="reexport.Severity"><code>pub use spi::<a class="enum" href="spi/enum.Severity.html" title="enum qc_lib::spi::Severity">Severity</a>;</code></dt><dt id="reexport.SeverityCounts"><code>pub use spi::<a class="struct" href="spi/struct.SeverityCounts.html" title="struct qc_lib::spi::SeverityCounts">SeverityCounts</a>;</code></dt></dl><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="analyzers/index.html" title="mod qc_lib::analyzers">analyzers</a></dt><dd>Built-in analyzers for various quality dimensions.</dd><dt><a class="mod" href="api/index.html" title="mod qc_lib::api">api</a></dt><dd>API layer - Public traits and interfaces.</dd><dt><a class="mod" href="core/index.html" title="mod qc_lib::core">core</a></dt><dd>Core implementation layer.</dd><dt><a class="mod" href="spi/index.html" title="mod qc_lib::spi">spi</a></dt><dd>SPI (Service Provider Interface) - Core types and traits.</dd></dl></section></div></main></body></html>

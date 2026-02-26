@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["builtin_analyzers"],"mod":["architecture","complexity","dependencies","documentation","security","style","testing"]};

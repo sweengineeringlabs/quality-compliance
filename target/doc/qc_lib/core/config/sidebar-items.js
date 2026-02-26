@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["ArchitectureConfig","CargoAuditConfig","ComplianceConfig","Config","CoverageConfig","DimensionSettings","DimensionsConfig","LayerDependency","PolicyConfig","RustfmtConfig","SecretsConfig","SecurityConfig","StyleConfig","TestingConfig","ThresholdsConfig"]};
